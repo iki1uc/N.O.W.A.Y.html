@@ -4,6 +4,81 @@
 <meta charset="UTF-8">
 <title>NOWAY · GEO · MATHE · PHYSIK</title>
 
+
+<div class="box">
+  <h2>EPOCHE · Narrativ</h2>
+  <pre id="epoche"></pre>
+</div>
+
+<script type="module">
+  import {
+    gravitation,
+    orbitVelocity,
+    orbitEnergy,
+    boostEnergy,
+    totalEnergy,
+    nowayAcceleration
+  } from "./EPO.js";
+
+  // Beispielwerte
+  const M = 5e30;
+  const m = 1000;
+  const r = 1e7;
+  const vBoost = 5000;
+
+  // Physik berechnen
+  const Fg = gravitation(M, m, r);
+  const vOrbit = orbitVelocity(M, r);
+  const EOrbit = orbitEnergy(M, m, r);
+  const EBoost = boostEnergy(m, vBoost);
+  const ETotal = totalEnergy(M, m, r, vBoost);
+  const aNoway = nowayAcceleration(M, r, vBoost);
+
+  // Narrativ erzeugen
+  const epocheText = `
+EPOCHE · NOWAY
+
+In dieser Epoche nähert sich das Objekt dem Gravitationspunkt.
+Die Gravitation beträgt ${Fg.toExponential(3)} N und zieht das Objekt nach innen.
+
+Doch statt zu fallen, beginnt das NOWAY-Manöver:
+Die Umlaufgeschwindigkeit steigt auf ${vOrbit.toFixed(2)} m/s.
+Die Umlaufenergie beträgt ${EOrbit.toExponential(3)} J.
+
+Das Objekt setzt eigenen Schub ein:
+Boost-Energie: ${EBoost.toExponential(3)} J.
+
+Beides zusammen ergibt die Gesamtenergie:
+${ETotal.toExponential(3)} J.
+
+Die NOWAY-Beschleunigung beträgt:
+${aNoway.toExponential(3)} m/s².
+
+Damit beginnt die Epoche des Schwungs:
+Das Objekt nutzt die Gravitation nicht als Gefahr,
+sondern als Motor, um schneller zu werden.
+
+Es entsteht die NOWAY-Epoche:
+Beschleunigung durch Gravitation + eigenen Schub.
+Ein Umlauf, der nicht fällt, sondern gewinnt.
+Ein Orbit, der nicht bricht, sondern wächst.
+Ein System, das aus der Gravitation Kraft schöpft.
+
+Andere Systeme können daraus ableiten:
+- Energieverhalten
+- Umlaufstabilität
+- Beschleunigungsprofile
+- Distanzveränderungen
+- Zeitverhalten
+- Kraftverteilung
+
+Dies ist die EPOCHE des NOWAY-Manövers.
+`;
+
+  document.getElementById("epoche").textContent = epocheText;
+</script>
+
+  
 <style>
   body { background:#000; color:#0f0; font-family:Consolas, monospace; padding:40px; }
   h1 { color:#6cf; text-align:center; margin-bottom:30px; }
