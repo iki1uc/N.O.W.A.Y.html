@@ -2,11 +2,22 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>NOWAY · GEO · MATHE · PHYSIK</title>
+<title>NOWAY · OPTIMUM</title>
 
+<style>
+  body { background:#000; color:#0f0; font-family:Consolas, monospace; padding:40px; }
+  h1 { color:#6cf; text-align:center; }
+  .box { background:#111; border:1px solid #333; padding:20px; margin-top:25px; }
+  pre { background:#000; padding:12px; border-left:3px solid #6cf; }
+</style>
+</head>
+
+<body>
+
+<h1>NOWAY · OPTIMUM · SCORE</h1>
 
 <div class="box">
-  <h2>EPOCHE · Narrativ</h2>
+  <h2>EPOCHE · Berechnung</h2>
   <pre id="epoche"></pre>
 </div>
 
@@ -17,16 +28,26 @@
     orbitEnergy,
     boostEnergy,
     totalEnergy,
-    nowayAcceleration
+    nowayAcceleration,
+    dotierung,
+    slideValue,
+    score
   } from "./EPO.js";
 
-  // Beispielwerte
+  import { formatEpoche } from "./CHE.js";
+
+  // Parameter
   const M = 5e30;
   const m = 1000;
   const r = 1e7;
   const vBoost = 5000;
 
-  // Physik berechnen
+  const D0 = 1;
+  const k = 0.15;
+  const S0 = 0;
+  const t = 12;
+
+  // Physik
   const Fg = gravitation(M, m, r);
   const vOrbit = orbitVelocity(M, r);
   const EOrbit = orbitEnergy(M, m, r);
@@ -34,124 +55,21 @@
   const ETotal = totalEnergy(M, m, r, vBoost);
   const aNoway = nowayAcceleration(M, r, vBoost);
 
-  // Narrativ erzeugen
-  const epocheText = `
-EPOCHE · NOWAY
+  // Dotierung + Slide
+  const dot = dotierung(D0, k, t);
+  const slide = slideValue(S0, vOrbit, aNoway, t);
 
-In dieser Epoche nähert sich das Objekt dem Gravitationspunkt.
-Die Gravitation beträgt ${Fg.toExponential(3)} N und zieht das Objekt nach innen.
+  // SCORE
+  const scoreValue = score(ETotal, dot, slide);
 
-Doch statt zu fallen, beginnt das NOWAY-Manöver:
-Die Umlaufgeschwindigkeit steigt auf ${vOrbit.toFixed(2)} m/s.
-Die Umlaufenergie beträgt ${EOrbit.toExponential(3)} J.
+  // Ausgabe
+  const data = {
+    Fg, vOrbit, EOrbit, EBoost, ETotal, aNoway,
+    dot, slide, score: scoreValue
+  };
 
-Das Objekt setzt eigenen Schub ein:
-Boost-Energie: ${EBoost.toExponential(3)} J.
-
-Beides zusammen ergibt die Gesamtenergie:
-${ETotal.toExponential(3)} J.
-
-Die NOWAY-Beschleunigung beträgt:
-${aNoway.toExponential(3)} m/s².
-
-Damit beginnt die Epoche des Schwungs:
-Das Objekt nutzt die Gravitation nicht als Gefahr,
-sondern als Motor, um schneller zu werden.
-
-Es entsteht die NOWAY-Epoche:
-Beschleunigung durch Gravitation + eigenen Schub.
-Ein Umlauf, der nicht fällt, sondern gewinnt.
-Ein Orbit, der nicht bricht, sondern wächst.
-Ein System, das aus der Gravitation Kraft schöpft.
-
-Andere Systeme können daraus ableiten:
-- Energieverhalten
-- Umlaufstabilität
-- Beschleunigungsprofile
-- Distanzveränderungen
-- Zeitverhalten
-- Kraftverteilung
-
-Dies ist die EPOCHE des NOWAY-Manövers.
-`;
-
-  document.getElementById("epoche").textContent = epocheText;
+  document.getElementById("epoche").textContent = formatEpoche(data);
 </script>
 
-  
-<style>
-  body { background:#000; color:#0f0; font-family:Consolas, monospace; padding:40px; }
-  h1 { color:#6cf; text-align:center; margin-bottom:30px; }
-  .box { background:#111; border:1px solid #333; padding:20px; margin-bottom:25px; }
-  pre { background:#000; padding:12px; border-left:3px solid #6cf; }
-</style>
-</head>
-
-<body>
-
-<h1>NOWAY · GEO · MATHE · PHYSIK</h1>
-
-<div class="box">
-  <h2>NOWAY · Physikalische Werte</h2>
-  <pre id="noway"></pre>
-</div>
-
-<div class="box">
-  <h2>NOWAY · Geometrische Ableitung</h2>
-  <pre id="geo"></pre>
-</div>
-
-<div class="box">
-  <h2>NOWAY · Mathematische Ableitung</h2>
-  <pre id="math"></pre>
-</div>
-
-<script type="module">
-
-  /* --- Physik aus EPO.js laden --- */
-  import {
-    gravitation,
-    orbitVelocity,
-    orbitEnergy,
-    boostEnergy,
-    totalEnergy,
-    nowayAcceleration
-  } from "./EPO.js";
-
-  /* --- Beispielwerte (kannst du später dynamisch machen) --- */
-  const M = 5e30;     // Masse des Schwarzen Lochs
-  const m = 1000;     // Masse des Objekts
-  const r = 1e7;      // Abstand
-  const vBoost = 5000; // eigener Schub
-
-  /* --- Physikalische Berechnung --- */
-  const physik = {
-    gravitation: gravitation(M, m, r),
-    orbitVelocity: orbitVelocity(M, r),
-    orbitEnergy: orbitEnergy(M, m, r),
-    boostEnergy: boostEnergy(m, vBoost),
-    totalEnergy: totalEnergy(M, m, r, vBoost),
-    nowayAcceleration: nowayAcceleration(M, r, vBoost)
-  };
-
-  /* --- Geometrische Ableitung (Orbit-Kurve) --- */
-  function orbitPoint(angle, radius) {
-    return {
-      x: radius * Math.cos(angle),
-      y: radius * Math.sin(angle)
-    };
-  }
-
-  const geo = {
-    point0: orbitPoint(0, r),
-    point90: orbitPoint(Math.PI / 2, r),
-    point180: orbitPoint(Math.PI, r),
-    point270: orbitPoint(3 * Math.PI / 2, r)
-  };
-
-  /* --- Mathematische Ableitung (NOWAY-Formeln sichtbar) --- */
-  const math = {
-    gravitation: "F = GMm / r²",
-    orbitVelocity: "v = √(GM / r)",
-    orbitEnergy: "E = GMm / (2r)",
-    boost
+</body>
+</html>
